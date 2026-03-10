@@ -1,0 +1,344 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>我的个人主页 - 高中生版</title>
+    <style>
+        /* 全局样式重置 */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: "Microsoft YaHei", sans-serif;
+        }
+
+        /* 页面基础样式 */
+        body {
+            background-color: #f9f9f9;
+            color: #333;
+            line-height: 1.7;
+        }
+
+        /* 导航栏样式 */
+        nav {
+            background-color: #4a6fa5;
+            color: white;
+            padding: 1rem 5%;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+        }
+
+        .nav-container {
+            max-width: 1100px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-size: 1.4rem;
+            font-weight: bold;
+        }
+
+        .nav-links {
+            display: flex;
+            list-style: none;
+        }
+
+        .nav-links li {
+            margin-left: 1.8rem;
+        }
+
+        .nav-links a {
+            color: white;
+            text-decoration: none;
+            transition: color 0.3s;
+            font-size: 0.95rem;
+        }
+
+        .nav-links a:hover {
+            color: #ffd166;
+        }
+
+        /* 主要内容容器 */
+        .container {
+            max-width: 1100px;
+            margin: 2rem auto;
+            padding: 0 5%;
+        }
+
+        /* 个人简介部分 */
+        .profile {
+            display: flex;
+            align-items: center;
+            background-color: white;
+            padding: 2rem;
+            border-radius: 12px;
+            box-shadow: 0 2px 12px rgba(0,0,0,0.06);
+            margin-bottom: 2rem;
+        }
+
+        .profile-img {
+            width: 160px;
+            height: 160px;
+            border-radius: 50%;
+            object-fit: cover;
+            margin-right: 2rem;
+            border: 6px solid #f0f5ff;
+        }
+
+        .profile-info h1 {
+            font-size: 1.9rem;
+            margin-bottom: 0.4rem;
+            color: #4a6fa5;
+        }
+
+        .profile-info .grade {
+            color: #6b7c93;
+            font-size: 1.1rem;
+            margin-bottom: 1rem;
+        }
+
+        .profile-info p {
+            margin-bottom: 1rem;
+            max-width: 800px;
+            color: #555;
+        }
+
+        /* 通用板块样式 */
+        .section {
+            background-color: white;
+            padding: 2rem;
+            border-radius: 12px;
+            box-shadow: 0 2px 12px rgba(0,0,0,0.06);
+            margin-bottom: 2rem;
+        }
+
+        .section h2 {
+            font-size: 1.7rem;
+            margin-bottom: 1.5rem;
+            color: #4a6fa5;
+            border-bottom: 2px solid #ffd166;
+            padding-bottom: 0.5rem;
+            display: inline-block;
+        }
+
+        /* 兴趣爱好板块 */
+        .hobbies {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+            gap: 1.5rem;
+        }
+
+        .hobby-item {
+            background-color: #f0f5ff;
+            padding: 1.2rem;
+            border-radius: 10px;
+            text-align: center;
+            transition: transform 0.3s, box-shadow 0.3s;
+        }
+
+        .hobby-item:hover {
+            transform: translateY(-6px);
+            box-shadow: 0 5px 15px rgba(74, 111, 165, 0.1);
+        }
+
+        .hobby-item i {
+            font-size: 2rem;
+            color: #4a6fa5;
+            margin-bottom: 0.8rem;
+        }
+
+        .hobby-item h3 {
+            color: #333;
+            margin-bottom: 0.5rem;
+            font-size: 1.1rem;
+        }
+
+        .hobby-item p {
+            font-size: 0.9rem;
+            color: #666;
+        }
+
+        /* 未来规划板块 */
+        .future-plan {
+            line-height: 1.8;
+        }
+
+        .plan-item {
+            margin-bottom: 1.5rem;
+            padding-left: 1rem;
+            border-left: 3px solid #4a6fa5;
+        }
+
+        .plan-item h3 {
+            color: #4a6fa5;
+            margin-bottom: 0.6rem;
+            font-size: 1.2rem;
+        }
+
+        .plan-item p {
+            color: #555;
+            font-size: 1rem;
+        }
+
+        /* 学业成果板块 */
+        .achievements {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 1.5rem;
+        }
+
+        .achievement-item {
+            flex: 1;
+            min-width: 250px;
+            background-color: #f8fbff;
+            padding: 1.2rem;
+            border-radius: 8px;
+            border-left: 4px solid #ffd166;
+        }
+
+        .achievement-item h3 {
+            color: #333;
+            margin-bottom: 0.5rem;
+            font-size: 1.1rem;
+        }
+
+        .achievement-item p {
+            color: #666;
+            font-size: 0.95rem;
+        }
+
+        /* 页脚样式 */
+        footer {
+            background-color: #4a6fa5;
+            color: white;
+            text-align: center;
+            padding: 1.5rem;
+            margin-top: 2rem;
+            font-size: 0.9rem;
+        }
+
+        /* 响应式适配 - 手机端 */
+        @media (max-width: 768px) {
+            .profile {
+                flex-direction: column;
+                text-align: center;
+            }
+
+            .profile-img {
+                margin-right: 0;
+                margin-bottom: 1.5rem;
+            }
+
+            .nav-links {
+                display: none;
+            }
+
+            .achievements {
+                flex-direction: column;
+            }
+
+            .achievement-item {
+                min-width: 100%;
+            }
+        }
+    </style>
+    <!-- 引入图标库 -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <!-- 导航栏 -->
+    <nav>
+        <div class="nav-container">
+            <div class="logo">我的个人主页</div>
+            <ul class="nav-links">
+                <li><a href="#home">个人介绍</a></li>
+                <li><a href="#hobbies">兴趣爱好</a></li>
+                <li><a href="#achievements">学业成果</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <!-- 主要内容 -->
+    <div class="container">
+        <!-- 个人简介 -->
+        <section id="home" class="profile">
+            <img src="https://via.placeholder.com/160" alt="我的照片" class="profile-img">
+            <div class="profile-info">
+                <h1>黄欣韵</h1>
+                <div class="grade">瑞安中学国际部 | 高三年级 | AP班</div>
+                <p>大家好！我是一名高三的学生，性格开朗乐观，喜欢探索新鲜事物，对待学习认真踏实，乐于和同学交流合作。</p>
+                <p>在高中的学习生活中，我不仅注重文化课的学习，也一直在培养自己的兴趣爱好，努力让自己全面发展，为未来的人生打下坚实的基础。</p>
+            </div>
+        </section>
+
+        <!-- 兴趣爱好 -->
+        <section id="hobbies" class="section">
+            <h2>我的兴趣爱好</h2>
+            <div class="hobbies">
+                <div class="hobby-item">
+                    <i class="fas fa-book"></i>
+                    <h3>阅读</h3>
+                    <p>喜欢阅读科幻、科普类书籍，尤其热爱《三体》系列，通过阅读拓宽知识面和视野。</p>
+                </div>
+                <div class="hobby-item">
+                    <i class="fas fa-code"></i>
+                    <h3>游戏</h3>
+                    <p>热爱虚拟世界，最喜欢玩王者荣耀，现拥有区50弈星，区100沈梦溪的荣誉</p>
+                </div>
+                <div class="hobby-item">
+                    <i class="fas fa-running"></i>
+                    <h3>运动</h3>
+                    <p>每周坚持跑步跳绳，喜欢运动带来的活力，也能缓解学习压力。</p>
+                </div>
+                <div class="hobby-item">
+                    <i class="fas fa-music"></i>
+                    <h3>音乐</h3>
+                    <p>学习弹古筝已有7年。</p>
+                </div>
+                <div class="hobby-item">
+                    <i class="fas fa-star"></i>
+                    <h3>天文观测</h3>
+                    <p>喜欢观测星空，了解宇宙知识，梦想未来能从事天文研究相关工作。</p>
+                </div>
+                <div class="hobby-item">
+                    <i class="fas fa-paint-brush"></i>
+                    <h3>绘画</h3>
+                    <p>业余时间喜欢画简笔画。</p>
+                </div>
+            </div>
+        </section>
+
+       
+
+        <!-- 学业成果 -->
+        <section id="achievements" class="section">
+            <h2>学业成果与获奖情况</h2>
+            <div class="achievements">
+                <div class="achievement-item">
+                    <h3>学科竞赛</h3>
+                    <p>2024年 JCCO 全国银奖<br>
+                       2024年 IOL语言学奥林匹克全国前50%</p>
+                </div>
+              
+                <div class="achievement-item">
+                    <h3>其他奖项</h3>
+                    <p>
+                       校运动会800米跑 亚军
+                    </p>
+                </div>
+            </div>
+        </section>
+    </div>
+
+    <!-- 页脚 -->
+    <footer>
+        <p>&copy; 2026 黄欣韵的个人主页 | 高中成长记录</p>
+    </footer>
+</body>
+</html>
